@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Post | Gabriel Montes</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <script src="js/data-dashboard.js"></script>
 
     <script>
         window.MathJax = {
@@ -42,6 +44,17 @@
             font-family: 'Inter', sans-serif;
             color: var(--text);
             background: transparent;
+        }
+
+        main.container.wide-post {
+            max-width: min(98vw, 1800px);
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        #markdown-content.wide-post {
+            max-width: 100%;
+            padding: 20px 0;
         }
 
         .back-button {
@@ -142,7 +155,10 @@
             // e.g. "technical_blog_folder/sports_betting/"
             const basePath = fileName.substring(0, fileName.lastIndexOf('/') + 1);
 
-            fetch(fileName + '?v=' + Date.now())
+            // Allow extensionless URLs (e.g. ?file=technical_blog_folder/sports_betting/data_dashboard_gambling)
+            const fetchPath = /\.[a-zA-Z0-9]+$/.test(fileName) ? fileName : fileName + '.md';
+
+            fetch(fetchPath + '?v=' + Date.now())
                 .then(res => {
                     if (!res.ok) throw new Error(`Status ${res.status}: ${res.statusText}`);
                     return res.text();
@@ -174,6 +190,15 @@
 
                     // --- STEP 4: INJECT HTML ---
                     container.innerHTML = html;
+
+                    // --- STEP 4b: INITIALIZE DASHBOARD IF PRESENT ---
+                    if (container.querySelector('#betting-dashboard')) {
+                        container.classList.add('wide-post');
+                        container.closest('main.container')?.classList.add('wide-post');
+                        if (typeof DataDashboard !== 'undefined' && DataDashboard.loadBettingTracker) {
+                            DataDashboard.loadBettingTracker('#betting-dashboard');
+                        }
+                    }
 
                     // --- STEP 5: FIX IMAGES (DOM MANIPULATION) ---
                     // This is the robust fix. We grab the rendered <img> tags and update their src.

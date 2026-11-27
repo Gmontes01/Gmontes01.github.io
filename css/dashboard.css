@@ -35,20 +35,41 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-bottom: 1rem;
 }
 
-.dashboard-search {
-  padding: 0.5rem 1rem;
+.dashboard-filters-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.dashboard-search,
+.dashboard-filter {
+  padding: 0.5rem 0.85rem;
   border-radius: 6px;
   border: 1px solid #444;
   background: rgba(0, 0, 0, 0.2);
   color: inherit;
-  width: 280px;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.dashboard-search {
+  width: 240px;
+}
+
+.dashboard-filter option {
+  background: #161b2a;
+  color: #e2e8f0;
 }
 
 /* Table */
 .table-responsive {
+  width: 100%;
   overflow-x: auto;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
@@ -57,12 +78,30 @@
 .dashboard-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
 }
 
 .dashboard-table th, .dashboard-table td {
-  padding: 0.75rem 1rem;
+  padding: 0.45rem 0.4rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  vertical-align: middle;
+}
+
+.dashboard-table th {
+  white-space: normal;
+  line-height: 1.2;
+}
+
+.dashboard-table td.col-nowrap {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-table td.col-wrap {
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .dashboard-table th.sortable {
@@ -80,10 +119,11 @@
 /* Badges & Colors */
 .badge {
   display: inline-block;
-  padding: 0.2rem 0.5rem;
+  padding: 0.15rem 0.4rem;
   border-radius: 4px;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 .badge-green { background: rgba(34, 197, 94, 0.15); color: #4ade80; }
 .badge-blue  { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
