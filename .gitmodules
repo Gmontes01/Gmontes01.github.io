@@ -1,0 +1,3 @@
+[submodule "technical_blog_folder/lambda_calculus"]
+	path = technical_blog_folder/lambda_calculus
+	url = https://github.com/Gmontes01/lambda_calculus.git
