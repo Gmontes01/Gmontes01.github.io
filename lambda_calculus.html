@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lambda Calculus Playground | Gabriel Montes</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/lambda-window.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <script type="module" src="js/lambda-window.js"></script>
+    <style>
+        .back-link {
+            display: inline-block;
+            margin-top: 24px;
+            font-size: 0.9rem;
+            color: var(--accent);
+        }
+
+        .page-header {
+            margin: 20px 0 32px;
+        }
+
+        .page-header h1 {
+            margin: 0 0 8px;
+            font-size: 2.2rem;
+            line-height: 1.2;
+        }
+
+        .playground-section {
+            margin-bottom: 48px;
+        }
+
+        .doc-section {
+            margin-bottom: 40px;
+        }
+
+        .doc-section p {
+            color: var(--text);
+        }
+
+        .doc-section ul {
+            padding-left: 20px;
+        }
+
+        .doc-section li {
+            margin-bottom: 10px;
+        }
+
+        .doc-section code {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.88em;
+            color: var(--accent);
+            background: var(--card);
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid #1e293b;
+        }
+
+        .doc-section pre {
+            background: var(--card);
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 16px 18px;
+            overflow-x: auto;
+            margin: 14px 0;
+        }
+
+        .doc-section pre code {
+            background: transparent;
+            border: 0;
+            padding: 0;
+            color: var(--text);
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        .syntax-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.95rem;
+        }
+
+        .syntax-table th,
+        .syntax-table td {
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 1px solid #1e293b;
+            vertical-align: top;
+        }
+
+        .syntax-table th {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: var(--card);
+        }
+
+        .button-guide {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .guide-card {
+            background: var(--card);
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 18px 20px;
+        }
+
+        .guide-card h3 {
+            margin: 0 0 8px;
+            font-size: 1rem;
+            color: var(--accent);
+        }
+
+        .guide-card p {
+            margin: 0;
+            font-size: 0.93rem;
+            color: var(--secondary);
+        }
+
+        .examples-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-top: 16px;
+        }
+
+        .example-card {
+            background: var(--card);
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .example-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .example-header h3 {
+            margin: 0;
+            font-size: 1.05rem;
+            color: var(--text);
+        }
+
+        .example-desc {
+            margin: 0 0 12px;
+            font-size: 0.92rem;
+            color: var(--secondary);
+        }
+
+        .example-card pre {
+            margin: 0;
+            background: var(--bg);
+        }
+
+        .load-example-btn {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .load-example-btn:hover {
+            background: var(--accent);
+            color: var(--bg);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo-link" style="text-decoration: none;">
+                <span class="logo">G.MONTES</span>
+            </a>
+            <ul>
+                <li><a href="index.html">About</a></li>
+                <li><a href="experience.html">Resumé</a></li>
+                <li><a href="technical_blog.html">Technical Blog</a></li>
+                <li><a href="personal_blog.html">Personal Blog</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <a href="technical_blog.html" class="back-link">← Back to Technical Blog</a>
+
+        <header class="page-header">
+            <h1>Untyped Lambda Calculus Compiler</h1>
+            <p class="subtitle">Normal-order beta reduction, capture-avoiding substitution, and symbolic resugaring in the browser.</p>
+        </header>
+
+        <section class="playground-section" aria-label="Interactive Lambda Calculus Playground">
+            <lambda-window id="main-playground" title="Lambda Calculus Playground" max-steps="1000">""" Church Booleans &amp; Logic Gates """
+TRUE  = \t f. t;
+FALSE = \t f. f;
+AND   = \p q. p q p;
+NOT   = \b. b FALSE TRUE;
+
+***
+Boolean Logic Gate Test
+NOT (AND TRUE FALSE)</lambda-window>
+        </section>
+
+        <section class="doc-section">
+            <h2>How the Controls Work</h2>
+            <p>
+                This playground runs a JavaScript port of my C++11 untyped lambda calculus compiler.
+                It uses <strong>normal-order (lazy) beta reduction</strong>—always reducing the leftmost-outermost redex first—and
+                <strong>capture-avoiding substitution</strong> (automatically renaming colliding bound variables with prime suffixes like <code>y'</code>).
+            </p>
+            <div class="button-guide">
+                <div class="guide-card">
+                    <h3>Reduce</h3>
+                    <p>Fully reduces the target expression to Normal Form (up to the step limit, or press <code>Ctrl+Enter</code>) and applies greedy symbolic resugaring to fold the final term back into defined variable names.</p>
+                </div>
+                <div class="guide-card">
+                    <h3>Step</h3>
+                    <p>Performs a single normal-order beta reduction step per click, updating the step counter and intermediate expression live so you can trace evaluation one redex at a time.</p>
+                </div>
+                <div class="guide-card">
+                    <h3>Reset</h3>
+                    <p>Resets the reduction session back to step 0 without erasing your code. Editing the code also resets the session automatically.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="doc-section">
+            <h2>Syntax Basics</h2>
+            <table class="syntax-table">
+                <thead>
+                    <tr>
+                        <th>Construct</th>
+                        <th>Syntax</th>
+                        <th>Behavior &amp; Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Abstractions</strong></td>
+                        <td><code>\x. x</code> or <code>lambda x. x</code></td>
+                        <td><code>\</code> is a standalone delimiter (no space needed after it). When using the keyword <code>lambda</code>, include a space before the variable name. Output is formatted with <code>λ</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Automatic Currying</strong></td>
+                        <td><code>\x y z. body</code></td>
+                        <td>Multiple space-separated parameters are unpacked into nested single-argument lambdas: <code>\x y. x</code> parses as <code>(λx. (λy. x))</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Greedy Scope</strong></td>
+                        <td><code>\x. a b</code></td>
+                        <td>A lambda body extends as far right as possible until the end of the expression or a closing <code>)</code>. Compare <code>\x. a b</code> = <code>(λx. (a b))</code> vs. <code>(\x. a) b</code> = <code>((λx. a) b)</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Application</strong></td>
+                        <td><code>a b c</code></td>
+                        <td>Function application is left-associative: <code>a b c</code> parses as <code>((a b) c)</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Parentheses</strong></td>
+                        <td><code>( ... )</code></td>
+                        <td>Overrides greedy lambda scope or groups right-hand applications such as <code>x (y z)</code>. Empty parentheses <code>()</code> are a syntax error.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Comments</strong></td>
+                        <td><code>""" ... """</code></td>
+                        <td>Single- or multi-line block comments stripped before parsing. Missing a closing <code>"""</code> raises a syntax error.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="doc-section">
+            <h2>Program Structure</h2>
+            <p>
+                You can enter either a standalone lambda expression (such as <code>(\x. x) (\y. y)</code>) or a full program with named definitions separated by <code>***</code>:
+            </p>
+<pre><code>""" 1. Variable declarations (each must end with ';') """
+TRUE  = \t f. t;
+FALSE = \t f. f;
+NOT   = \b. b FALSE TRUE;
+
+""" 2. Separator line (3 or more asterisks on its own line) """
+***
+
+""" 3. Optional title line + target expression (no trailing ';') """
+Negating True
+NOT TRUE</code></pre>
+            <ul>
+                <li><strong>Variable Declarations (before <code>***</code>)</strong>: Follow <code>NAME = &lt;expr&gt;;</code>. Names must contain only letters (<code>a-z</code>, <code>A-Z</code>) and underscores (<code>_</code>), must be unique, and are substituted sequentially into later declarations.</li>
+                <li><strong>Separator Line (<code>***</code>)</strong>: A line containing only 3 or more asterisks (<code>***</code>, <code>****</code>, etc.) after trimming whitespace.</li>
+                <li><strong>Optional Title Line (after <code>***</code>)</strong>: If the first non-empty line after <code>***</code> contains none of <code>\</code>, <code>λ</code>, <code>(</code>, <code>.</code>, or <code>lambda</code>, it is treated as the evaluation title.</li>
+                <li><strong>Target Expression</strong>: All remaining lines are parsed as a single expression to reduce and resugar. Do <strong>not</strong> place a semicolon at the end of the target expression.</li>
+            </ul>
+        </section>
+
+        <section class="doc-section">
+            <h2>Examples</h2>
+            <p>Click <strong>Load in Playground</strong> on any snippet below to load it into the editor above and try stepping through it.</p>
+
+            <div class="examples-grid">
+                <div class="example-card">
+                    <div class="example-header">
+                        <h3>1. SK Combinators &amp; Automatic Currying</h3>
+                        <button type="button" class="load-example-btn" data-example="sk">Load in Playground</button>
+                    </div>
+                    <p class="example-desc">Multi-argument lambdas curry automatically; applying <code>S K K</code> reduces to the identity function <code>(λz. z)</code>.</p>
+<pre><code id="example-sk">K = \x y. x;
+S = \x y z. (x z) (y z);
+
+***
+S K K Combinator
+S K K</code></pre>
+                </div>
+
+                <div class="example-card">
+                    <div class="example-header">
+                        <h3>2. Church Booleans &amp; Symbolic Resugaring</h3>
+                        <button type="button" class="load-example-btn" data-example="booleans">Load in Playground</button>
+                    </div>
+                    <p class="example-desc">Defines boolean combinators and reduces <code>NOT (AND TRUE FALSE)</code>, folding the final normal form back into <code>TRUE</code>.</p>
+<pre><code id="example-booleans">""" Church Booleans &amp; Logic Gates """
+TRUE  = \t f. t;
+FALSE = \t f. f;
+AND   = \p q. p q p;
+NOT   = \b. b FALSE TRUE;
+
+***
+Boolean Logic Gate Test
+NOT (AND TRUE FALSE)</code></pre>
+                </div>
+
+                <div class="example-card">
+                    <div class="example-header">
+                        <h3>3. Lazy Evaluation &amp; Dropping Omega</h3>
+                        <button type="button" class="load-example-btn" data-example="lazy">Load in Playground</button>
+                    </div>
+                    <p class="example-desc"><code>OMEGA</code> diverges on its own, but normal-order reduction discards unused arguments without evaluating them—so <code>K ID OMEGA</code> cleanly reduces to <code>ID</code>.</p>
+<pre><code id="example-lazy">""" Normal-order reduction drops unused divergent arguments """
+K     = \x y. x;
+ID    = \x. x;
+OMEGA = (\x. x x) (\x. x x);
+
+***
+Lazy Evaluation Test
+K ID OMEGA</code></pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Gabriel Montes</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.load-example-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const key = btn.getAttribute('data-example');
+                const codeEl = document.getElementById('example-' + key);
+                const playground = document.getElementById('main-playground');
+                if (!codeEl || !playground) return;
+
+                const snippet = codeEl.textContent;
+                if (typeof playground.setCode === 'function') {
+                    playground.setCode(snippet, { focus: true });
+                } else {
+                    playground.code = snippet;
+                }
+
+                playground.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
